@@ -33,7 +33,7 @@ html,body{height:100%}
 body{
   font-family:"PingFang SC","HarmonyOS Sans SC","Microsoft YaHei","Source Han Sans SC",sans-serif;
   color:var(--ink);
-  background:linear-gradient(180deg,#EAF6FF 0%,var(--cream) 45%,#FFF3E4 100%);
+  background:linear-gradient(180deg,#DDF2FF 0%,#FFF9F0 52%,#FFF3E4 100%);
   min-height:100vh;
   overflow-x:hidden;
   user-select:none;
@@ -59,6 +59,16 @@ input,select,textarea{font-family:inherit;color:inherit}
   background:radial-gradient(circle,rgba(255,214,107,.45),rgba(255,214,107,0) 70%);
   animation:sunPulse 5s ease-in-out infinite reverse}
 @keyframes sunPulse{0%,100%{transform:scale(1)}50%{transform:scale(1.08)}}
+.rainbow{position:absolute;top:9%;right:7%;width:170px;height:86px;pointer-events:none;
+  background:radial-gradient(circle at 50% 100%, transparent 60px, #FFAFB8 60px 68px, #FFD66B 68px 76px, #A8E6C8 76px 84px, #8FD0FF 84px 92px, #C9B6E4 92px 100px, transparent 100px);
+  animation:rainbowGlow 7s ease-in-out infinite}
+@keyframes rainbowGlow{0%,100%{opacity:.38}50%{opacity:.56}}
+.hill{position:absolute;border-radius:50%;pointer-events:none}
+.hill.h1{left:-16vw;bottom:-130px;width:64vw;height:260px;background:linear-gradient(180deg,#A8E6C8,#7DDBA9);opacity:.42}
+.hill.h2{right:-20vw;bottom:-150px;width:56vw;height:230px;background:linear-gradient(180deg,#8FD9B6,#6FCFA0);opacity:.34}
+.sparkle{position:absolute;top:-24px;font-size:15px;pointer-events:none;color:#FFD66B;opacity:0;animation:sparkleFall 11s linear infinite}
+.sparkle.s1{left:10%;animation-delay:0s}.sparkle.s2{left:36%;animation-delay:3s}.sparkle.s3{left:62%;animation-delay:6s}.sparkle.s4{left:85%;animation-delay:8.5s}
+@keyframes sparkleFall{0%{opacity:0;transform:translateY(0) rotate(0)}8%{opacity:.8}75%{opacity:.8}100%{opacity:0;transform:translateY(92vh) rotate(220deg)}}
 
 /* ---------- 顶栏 ---------- */
 #topbar{position:sticky;top:0;z-index:50;display:flex;align-items:center;gap:10px;
@@ -72,8 +82,10 @@ input,select,textarea{font-family:inherit;color:inherit}
 #topbar .spacer{flex:1}
 .star-chip{display:flex;align-items:center;gap:6px;background:linear-gradient(135deg,#FFF2CC,#FFE29A);
   border:3px solid #fff;border-radius:999px;padding:6px 16px 6px 10px;font-size:20px;font-weight:800;
-  color:#B87A00;box-shadow:var(--shadow);min-width:110px;justify-content:center}
+  color:#B87A00;box-shadow:var(--shadow);min-width:110px;justify-content:center;cursor:pointer}
 .star-chip .sc-num{font-size:20px}
+.star-chip.pop{animation:chipPop .55s cubic-bezier(.34,1.6,.44,1)}
+@keyframes chipPop{0%{transform:scale(1)}40%{transform:scale(1.22) rotate(5deg)}100%{transform:scale(1)}}
 .icon-btn{width:46px;height:46px;font-size:22px;border-radius:50%;background:#fff;
   border:3px solid #F3E7DC;box-shadow:0 4px 10px rgba(122,92,74,.12);display:flex;
   align-items:center;justify-content:center;transition:transform .15s,background .2s}
@@ -95,7 +107,9 @@ input,select,textarea{font-family:inherit;color:inherit}
 .big-btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;
   border-radius:24px;padding:16px 30px;font-size:20px;font-weight:800;color:#fff;
   box-shadow:0 8px 0 rgba(0,0,0,.10),var(--shadow);transition:transform .12s,box-shadow .12s,filter .2s;
-  min-height:60px;text-shadow:0 1px 2px rgba(0,0,0,.12)}
+  min-height:60px;text-shadow:0 1px 2px rgba(0,0,0,.12);position:relative;overflow:hidden}
+.big-btn::before{content:"";position:absolute;left:9%;right:9%;top:5px;height:36%;
+  border-radius:24px 24px 40px 40px;background:linear-gradient(180deg,rgba(255,255,255,.5),rgba(255,255,255,0));pointer-events:none}
 .big-btn:active{transform:translateY(5px);box-shadow:0 3px 0 rgba(0,0,0,.10)}
 .big-btn:hover{filter:brightness(1.06)}
 .big-btn.sky{background:linear-gradient(160deg,#8FD0FF,var(--sky-deep))}
@@ -110,8 +124,8 @@ input,select,textarea{font-family:inherit;color:inherit}
   box-shadow:0 5px 0 rgba(0,0,0,.10);transition:transform .12s;margin-bottom:6px}
 .back-btn:active{transform:translateY(3px)}
 
-.card{background:rgba(255,255,255,.88);border-radius:var(--radius);box-shadow:var(--shadow);
-  padding:22px;border:3px solid #fff}
+.card{background:rgba(255,255,255,.88);border-radius:28px;box-shadow:var(--shadow);
+  padding:24px;border:3px solid #fff}
 .hint{font-size:14px;color:var(--ink-soft);text-align:center;margin-top:10px}
 
 /* ---------- 主页 ---------- */
@@ -127,13 +141,15 @@ input,select,textarea{font-family:inherit;color:inherit}
 @keyframes bounceIn{0%{opacity:0;transform:scale(.86)}60%{transform:scale(1.02)}100%{opacity:1;transform:scale(1)}}
 
 .module-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px}
-.module-card{position:relative;border-radius:28px;padding:24px 20px 20px;min-height:230px;
+.module-card{position:relative;border-radius:34px;padding:24px 20px 20px;min-height:240px;
   display:flex;flex-direction:column;align-items:center;text-align:center;cursor:pointer;
   border:4px solid #fff;box-shadow:var(--shadow);transition:transform .18s,box-shadow .18s;overflow:hidden}
 .module-card:active{transform:scale(.965)}
 .module-card:hover{box-shadow:var(--shadow-big);transform:translateY(-3px)}
-.module-card .mc-ill{height:104px;display:flex;align-items:center;justify-content:center}
-.module-card .mc-ill svg{max-height:104px}
+.module-card .mc-ill{height:116px;display:flex;align-items:center;justify-content:center}
+.module-card .mc-ill svg{max-height:116px}
+.module-card:hover .mc-ill{animation:cardWiggle .7s ease-in-out infinite}
+@keyframes cardWiggle{0%,100%{transform:rotate(-5deg)}50%{transform:rotate(5deg)}}
 .module-card h3{font-size:24px;font-weight:900;margin-top:8px;color:#fff;text-shadow:0 2px 3px rgba(0,0,0,.14)}
 .module-card .mc-sub{font-size:14.5px;color:rgba(255,255,255,.95);margin-top:6px;line-height:1.5}
 .module-card .mc-progress{margin-top:auto;padding-top:12px;display:flex;gap:6px;align-items:center;
@@ -152,6 +168,10 @@ input,select,textarea{font-family:inherit;color:inherit}
 .quick-card .qc-emoji{font-size:38px;line-height:1}
 .quick-card .qc-name{font-size:16px}
 .quick-card .qc-sub{font-size:12px;color:var(--ink-soft);font-weight:600}
+.quick-card.qc-adult{background:rgba(255,255,255,.72);border-color:#F3E7DC}
+.quick-card.qc-adult .qc-emoji{font-size:24px;filter:saturate(.45);opacity:.8}
+.quick-card.qc-adult .qc-name{font-size:13.5px;color:var(--ink-soft)}
+.quick-card.qc-adult .qc-sub{font-size:11.5px}
 
 .daily-task{margin-top:20px;background:linear-gradient(120deg,#FFF6D8,#FFE9C8);border:3px dashed #F5C667;
   border-radius:22px;padding:14px 20px;display:flex;align-items:center;gap:14px;cursor:pointer;transition:transform .15s}
@@ -188,7 +208,10 @@ input,select,textarea{font-family:inherit;color:inherit}
 .quiz-progress .qp-count{font-size:16px;font-weight:900;color:var(--ink-soft);min-width:58px;text-align:right}
 
 .q-card{background:rgba(255,255,255,.92);border:4px solid #fff;border-radius:28px;padding:24px 22px;
-  box-shadow:var(--shadow-big);text-align:center;animation:bounceIn .5s cubic-bezier(.34,1.5,.44,1)}
+  box-shadow:var(--shadow-big);text-align:center;animation:bounceIn .5s cubic-bezier(.34,1.5,.44,1);
+  position:relative}
+.q-card::after{content:"⭐";position:absolute;top:-16px;right:-6px;font-size:30px;
+  transform:rotate(14deg);filter:drop-shadow(0 2px 3px rgba(122,92,74,.16));pointer-events:none}
 .q-voice{display:inline-flex;align-items:center;gap:8px;background:linear-gradient(150deg,#EAF6FF,#DDF0FF);
   border-radius:999px;padding:8px 18px;font-size:16px;font-weight:800;color:var(--sky-deep);margin-bottom:14px;
   box-shadow:0 3px 0 rgba(90,169,230,.25);transition:transform .15s}
@@ -380,6 +403,13 @@ input,select,textarea{font-family:inherit;color:inherit}
 .ws-tip{background:#FFF6D8;border:3px dashed #F5C667;border-radius:16px;padding:10px 16px;font-size:13.5px;
   color:#9A6A00;line-height:1.7;margin-top:14px}
 
+#voice-guide{position:fixed;left:12px;right:12px;bottom:14px;z-index:210;
+  background:linear-gradient(120deg,#FFF6D8,#FFE9C8);border:3px solid #fff;border-radius:20px;
+  padding:12px 16px;font-size:14.5px;color:#9A6A00;font-weight:700;line-height:1.9;
+  box-shadow:var(--shadow-big);transition:opacity .3s;animation:bounceIn .5s cubic-bezier(.34,1.5,.44,1)}
+#voice-guide button{background:#F5B301;color:#fff;border-radius:999px;padding:7px 16px;
+  font-weight:900;font-size:13px;margin-left:8px;box-shadow:0 3px 0 rgba(0,0,0,.14);white-space:nowrap}
+
 /* ---------- toast ---------- */
 #toast{position:fixed;left:50%;top:74px;transform:translateX(-50%) translateY(-120px);z-index:400;
   background:rgba(90,74,66,.94);color:#fff;font-size:15.5px;font-weight:800;border-radius:999px;
@@ -420,11 +450,14 @@ input,select,textarea{font-family:inherit;color:inherit}
 <body>
 <div id="sky-deco">
   <div class="cloud c1"></div><div class="cloud c2"></div><div class="cloud c3"></div><div class="cloud c4"></div>
+  <div class="rainbow"></div>
+  <div class="hill h1"></div><div class="hill h2"></div>
+  <span class="sparkle s1">✨</span><span class="sparkle s2">✨</span><span class="sparkle s3">✨</span><span class="sparkle s4">✨</span>
   <div class="sun"></div>
 </div>
 <header id="topbar">
   <button class="logo" id="btn-home" title="回到主页">
-    <span class="logo-star">🌟</span><span>淘淘天天学习</span>
+    <span class="logo-star"><svg viewBox="0 0 60 60" width="34" height="34"><path d="M30 4 L36.5 20 L53 22.5 L40.5 33.5 L44 50 L30 41.5 L16 50 L19.5 33.5 L7 22.5 L23.5 20 Z" fill="#FFD66B" stroke="#F5B301" stroke-width="2.5" stroke-linejoin="round"/><circle cx="25" cy="29" r="2.6" fill="#5A4A42"/><circle cx="35" cy="29" r="2.6" fill="#5A4A42"/><path d="M26 35 Q30 38.5 34 35" stroke="#5A4A42" stroke-width="2.4" fill="none" stroke-linecap="round"/><circle cx="20.5" cy="33.5" r="3" fill="#FFB5A7" opacity=".85"/><circle cx="39.5" cy="33.5" r="3" fill="#FFB5A7" opacity=".85"/></svg></span><span>淘淘天天学习</span>
   </button>
   <div class="spacer"></div>
   <div class="star-chip" title="我的星星">⭐ <span class="sc-num" id="star-count">0</span></div>
@@ -508,6 +541,30 @@ const Voice = {
     if(typeof speechSynthesis!=='undefined' && speechSynthesis.onvoicesdefined===undefined){
       try{ speechSynthesis.onvoiceschanged = load; }catch(e){}
     }
+    /* WebView 常见 voices 晚到：轮询补拉 */
+    let n=0; const tm=setInterval(()=>{ try{ const vs=speechSynthesis.getVoices()||[]; if(vs.length){ this._voices=vs; clearInterval(tm); } }catch(e){} if(++n>12) clearInterval(tm); },450);
+  },
+  /* iOS WKWebView（微信内置浏览器）首次发声静默 bug：先用极轻音量激活引擎 */
+  warm(){
+    try{
+      const u=new SpeechSynthesisUtterance('你好');
+      u.volume=0.01; u.rate=1.6; u.pitch=1;
+      speechSynthesis.speak(u);
+    }catch(e){}
+  },
+  /* 探测当前环境是否有可用系统语音（轮询若干次，兼容 voices 异步加载） */
+  probe(){
+    return new Promise(res=>{
+      if(typeof speechSynthesis==='undefined') return res(false);
+      let tries=0;
+      const check=()=>{
+        let vs=[]; try{ vs=speechSynthesis.getVoices()||[]; }catch(e){}
+        if(vs.length>0) return res(true);
+        if(++tries>=6) return res(false);
+        setTimeout(check, 400);
+      };
+      check();
+    });
   },
   pick(lang){
     const want = lang==='en' ? 'en' : 'zh';
@@ -606,7 +663,12 @@ const State = {
     return true;
   }
 };
-function updateStarChip(){ const el=$('#star-count'); if(el) el.textContent = State.data.stars; }
+function updateStarChip(){
+  const el=$('#star-count');
+  if(el){ el.textContent = State.data.stars; }
+  const chip=$('.star-chip');
+  if(chip){ chip.classList.remove('pop'); void chip.offsetWidth; chip.classList.add('pop'); }
+}
 
 /* ---------- 角色 SVG 库（原创绘本风形象） ---------- */
 const Chars = {
@@ -992,6 +1054,21 @@ const WELCOME_MSGS = [
   '今天的星星在等着你哦，出发！',
   '走吧走吧，去闯关、收集小贴纸！'
 ];
+/* 点点主页恐龙丹丹：惊喜互动 */
+const DINO_PATS = ['嘿嘿，好痒呀！','一起去闯关吧！','点下面的彩色卡片开始吧！','我最喜欢和你玩啦！','你今天真棒！','汪！旺旺队长也在等你哦！','星星吃苹果，越吃越多啦！'];
+function homeDinoPat(ev){
+  const el=$('.wb-char');
+  if(el){
+    el.classList.remove('pet-eat'); void el.offsetWidth; el.classList.add('pet-eat');
+    const r=el.getBoundingClientRect();
+    flyEmojiTo(r.left+r.width/2, r.top+16, '💕', null);
+  }
+  const t=rand(DINO_PATS);
+  bubbleFeedback('good','🥰 '+t.replace(/[！!]/g,''));
+  Voice.speak(t,'zh');
+  FX.play('ding');
+  State.data.playCount++; State.save();
+}
 function renderHome(){
   const d=State.data;
   const hzDone=HANZI_LEVELS.filter(l=>d.hanzi.done[l.id]).length;
@@ -1001,10 +1078,11 @@ function renderHome(){
   const msg = (d.daily&&d.daily.date===todayStr()&&d.daily.done) ? '今日任务已完成，你真棒！明天再来玩呀！' : rand(WELCOME_MSGS);
   $('#screen-home').innerHTML=`
     <div class="welcome-band">
-      <div class="wb-char">${Chars.dino(108,108)}</div>
+      <div class="wb-char" title="点我一下试试～" style="cursor:pointer" onclick="homeDinoPat(event)">${Chars.dino(112,112)}</div>
       <div class="wb-text">
         <div class="wb-hi">欢迎来到淘淘天天学习 <button class="wb-speaker" onclick="Voice.speak('${msg.replace(/'/g,"\\'")}','zh')">🔊 再听一遍</button></div>
         <div class="wb-msg" id="welcome-msg">${msg}</div>
+        <div class="wb-hint" style="font-size:12.5px;color:#B8A79D;margin-top:3px;font-weight:600">👆 点点恐龙丹丹，它会有惊喜哦</div>
       </div>
     </div>
 
@@ -1043,7 +1121,7 @@ function renderHome(){
         <div class="qc-name">贴纸与成就</div>
         <div class="qc-sub">已收集 ${Object.keys(d.stickers).length} 张贴纸</div>
       </div>
-      <div class="quick-card" onclick="showScreen('workshop')">
+      <div class="quick-card qc-adult" onclick="showScreen('workshop')">
         <div class="qc-emoji">🛠️</div>
         <div class="qc-name">家长工作台</div>
         <div class="qc-sub">生成台词·题目·脚本</div>
@@ -2598,7 +2676,14 @@ function toggleVoice(){
   b.classList.toggle('off', !d.settings.voice);
   b.textContent = d.settings.voice ? '🔊' : '🔇';
   if(!d.settings.voice) Voice.stop();
-  else { toast('🔊 语音开启啦'); Voice.speak('语音开启啦！','zh'); }
+  else {
+    Voice.warm();
+    Voice.probe().then(ok=>{
+      Voice.supported=ok;
+      if(ok){ toast('🔊 语音开启啦'); Voice.speak('语音开启啦！','zh'); }
+      else { toast('⚠️ 这个浏览器不支持朗读，建议点右上角···在浏览器打开'); showVoiceGuide(); }
+    });
+  }
 }
 function askReset(){
   $('#modal').innerHTML=`
@@ -2648,6 +2733,25 @@ renderWorkshop = function(){
   }
 };
 
+/* ---------- 语音环境引导（微信内置浏览器不支持系统 TTS 时出现） ---------- */
+function showVoiceGuide(){
+  if(document.getElementById('voice-guide')) return;
+  const g=document.createElement('div');
+  g.id='voice-guide';
+  g.innerHTML=`🔊 这里听不到朗读？点微信右上角 <b>···</b> → 选<b>「在浏览器打开」</b>或<b>「添加到桌面」</b>，就能听到丹丹说话啦～也别忘了把<b>媒体音量</b>调大一点哦 <button onclick="dismissVoiceGuide()">知道啦</button>`;
+  document.body.appendChild(g);
+  try{ sessionStorage.setItem(SK_GUIDED()+'_vg','1'); }catch(e){}
+}
+function dismissVoiceGuide(){ const g=$('#voice-guide'); if(g){ g.style.opacity='0'; setTimeout(()=>g.remove(),300); } }
+function voiceHealthCheck(){
+  if(!State.data.settings.voice) return;
+  let seen=false; try{ seen=!!sessionStorage.getItem(SK_GUIDED()+'_vg'); }catch(e){}
+  Voice.probe().then(ok=>{
+    Voice.supported=ok;
+    if(!ok && !seen) showVoiceGuide();
+  });
+}
+
 function appInit(){
   State.load();
   Voice.init();
@@ -2660,8 +2764,12 @@ function appInit(){
   $('#btn-sound').textContent = State.data.settings.sound?'🔔':'🔕';
   $('#btn-voice').classList.toggle('off', !State.data.settings.voice);
   $('#btn-voice').textContent = State.data.settings.voice?'🔊':'🔇';
-  /* AudioContext 需要用户手势解锁 */
-  const unlock=()=>{ FX.ensure(); document.removeEventListener('pointerdown',unlock); window.removeEventListener('keydown',unlock); };
+  /* AudioContext 需要用户手势解锁；同时做一次语音环境体检 */
+  const unlock=()=>{
+    FX.ensure();
+    if(State.data.settings.voice){ Voice.warm(); setTimeout(voiceHealthCheck, 900); }
+    document.removeEventListener('pointerdown',unlock); window.removeEventListener('keydown',unlock);
+  };
   document.addEventListener('pointerdown', unlock);
   window.addEventListener('keydown', unlock);
   /* 渲染主页 */
